@@ -2,7 +2,13 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
-import { CHECKOUT_URL, SAMPLE_VIDEO_URL, SAMPLE_VIDEO_POSTER } from "@/lib/constants";
+import {
+  CHECKOUT_URL,
+  SAMPLE_VIDEO_URL,
+  SAMPLE_VIDEO_POSTER,
+  optJpg,
+  optWebp,
+} from "@/lib/constants";
 import { trackDemoPause, trackCtaClick } from "@/lib/pixel";
 import BuyButton from "@/components/BuyButton";
 
@@ -154,12 +160,15 @@ export default function NewsletterHero() {
                   key={card.id}
                   className={`absolute w-[155px] sm:w-[210px] md:w-[230px] aspect-[9/16] rounded-2xl sm:rounded-3xl border-2 border-granat/15 bg-krem shadow-xl overflow-hidden pointer-events-none transition-all duration-300 ${card.className}`}
                 >
-                  <img
-                    src={card.img}
-                    alt={card.title}
-                    className="w-full h-full object-cover object-center"
-                    loading="lazy"
-                  />
+                  <picture className="contents">
+                    <source srcSet={optWebp(card.img)} type="image/webp" />
+                    <img
+                      src={optJpg(card.img)}
+                      alt={card.title}
+                      className="w-full h-full object-cover object-center"
+                      loading="lazy"
+                    />
+                  </picture>
                   {/* Znacznik Play na kartach w tle */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-granat/55 backdrop-blur-[2px] border border-krem/30 flex items-center justify-center text-krem shadow-lg">
@@ -175,12 +184,15 @@ export default function NewsletterHero() {
                   key={card.id}
                   className={`absolute w-[155px] sm:w-[210px] md:w-[230px] aspect-[9/16] rounded-2xl sm:rounded-3xl border-2 border-granat/15 bg-krem shadow-xl overflow-hidden pointer-events-none transition-all duration-300 ${card.className}`}
                 >
-                  <img
-                    src={card.img}
-                    alt={card.title}
-                    className="w-full h-full object-cover object-center"
-                    loading="lazy"
-                  />
+                  <picture className="contents">
+                    <source srcSet={optWebp(card.img)} type="image/webp" />
+                    <img
+                      src={optJpg(card.img)}
+                      alt={card.title}
+                      className="w-full h-full object-cover object-center"
+                      loading="lazy"
+                    />
+                  </picture>
                   {/* Znacznik Play na kartach w tle */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-granat/55 backdrop-blur-[2px] border border-krem/30 flex items-center justify-center text-krem shadow-lg">

@@ -7,9 +7,9 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div className="flex items-center gap-4">
             <picture>
-              <source srcSet="/images/stopka-avatar.webp" type="image/webp" />
+              <source srcSet="/images/opt/stopka-avatar.webp" type="image/webp" />
               <img
-                src="/images/stopka-avatar.jpg"
+                src="/images/opt/stopka-avatar.jpg"
                 alt="Ula i Krzysiek Głowaccy"
                 width={56}
                 height={56}
