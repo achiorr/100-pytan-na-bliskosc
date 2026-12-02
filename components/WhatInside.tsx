@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { optJpg, optWebp } from "@/lib/constants";
 import BuyButton from "@/components/BuyButton";
 
 export interface Deck {
@@ -183,12 +184,18 @@ export default function WhatInside() {
             className="hidden md:flex flex-col items-center group cursor-pointer transition-all duration-300 transform hover:scale-[1.02] opacity-45 hover:opacity-85 focus:outline-none"
           >
             <div className="relative w-[180px] lg:w-[220px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border-2 border-granat/15 bg-krem transition-all">
-              <img
-                src={`/images/karty/${decks[prevIndex].file}`}
-                alt={decks[prevIndex].title}
-                className="w-full h-full object-contain pointer-events-none"
-                loading="lazy"
-              />
+              <picture className="contents">
+                <source
+                  srcSet={optWebp(`/images/karty/${decks[prevIndex].file}`)}
+                  type="image/webp"
+                />
+                <img
+                  src={optJpg(`/images/karty/${decks[prevIndex].file}`)}
+                  alt={decks[prevIndex].title}
+                  className="w-full h-full object-contain pointer-events-none"
+                  loading="lazy"
+                />
+              </picture>
               <div className="absolute inset-0 bg-granat/10 group-hover:bg-transparent transition-colors flex items-center justify-center">
                 <div className="w-10 h-10 rounded-full bg-granat/85 text-krem flex items-center justify-center shadow-lg group-hover:bg-burgund transition-colors">
                   <ChevronLeft className="w-5 h-5" />
@@ -219,14 +226,20 @@ export default function WhatInside() {
                       key={deck.num}
                       className="w-full h-full shrink-0 flex items-center justify-center bg-[#FDFCF8]"
                     >
-                      <img
-                        src={`/images/karty/${deck.file}`}
-                        alt={`Stopklatki – karta z talii ${deck.title}: ${deck.question}`}
-                        width={1080}
-                        height={1920}
-                        className="w-full h-full object-contain block select-none pointer-events-none"
-                        loading={idx <= 1 ? "eager" : "lazy"}
-                      />
+                      <picture className="contents">
+                        <source
+                          srcSet={optWebp(`/images/karty/${deck.file}`)}
+                          type="image/webp"
+                        />
+                        <img
+                          src={optJpg(`/images/karty/${deck.file}`)}
+                          alt={`Stopklatki – karta z talii ${deck.title}: ${deck.question}`}
+                          width={1080}
+                          height={1920}
+                          className="w-full h-full object-contain block select-none pointer-events-none"
+                          loading={idx <= 1 ? "eager" : "lazy"}
+                        />
+                      </picture>
                     </div>
                   ))}
                 </div>
@@ -262,12 +275,18 @@ export default function WhatInside() {
             className="hidden md:flex flex-col items-center group cursor-pointer transition-all duration-300 transform hover:scale-[1.02] opacity-45 hover:opacity-85 focus:outline-none"
           >
             <div className="relative w-[180px] lg:w-[220px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border-2 border-granat/15 bg-krem transition-all">
-              <img
-                src={`/images/karty/${decks[nextIndex].file}`}
-                alt={decks[nextIndex].title}
-                className="w-full h-full object-contain pointer-events-none"
-                loading="lazy"
-              />
+              <picture className="contents">
+                <source
+                  srcSet={optWebp(`/images/karty/${decks[nextIndex].file}`)}
+                  type="image/webp"
+                />
+                <img
+                  src={optJpg(`/images/karty/${decks[nextIndex].file}`)}
+                  alt={decks[nextIndex].title}
+                  className="w-full h-full object-contain pointer-events-none"
+                  loading="lazy"
+                />
+              </picture>
               <div className="absolute inset-0 bg-granat/10 group-hover:bg-transparent transition-colors flex items-center justify-center">
                 <div className="w-10 h-10 rounded-full bg-granat/85 text-krem flex items-center justify-center shadow-lg group-hover:bg-burgund transition-colors">
                   <ChevronRight className="w-5 h-5" />

@@ -44,9 +44,9 @@ export default function AboutAuthors() {
           {/* Zdjęcie autorów (Mobile: order-2, Desktop: order-1) */}
           <div className="shrink-0 w-full sm:w-auto flex justify-center order-2 md:order-1">
             <picture>
-              <source srcSet="/images/about-ula-krzysiek.webp" type="image/webp" />
+              <source srcSet="/images/opt/about-ula-krzysiek.webp" type="image/webp" />
               <img
-                src="/images/about-ula-krzysiek.jpg"
+                src="/images/opt/about-ula-krzysiek.jpg"
                 alt="Urszula i Krzysztof Głowaccy"
                 width={320}
                 height={320}
