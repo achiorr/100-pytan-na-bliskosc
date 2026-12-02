@@ -9,25 +9,54 @@ import BuyButton from "@/components/BuyButton";
 export default function HowToUse() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+  // To jest dokładnie to samo wideo co w hero. Źródło podpinamy dopiero, gdy
+  // sekcja zbliża się do ekranu — wtedy plik jest już w cache po hero, więc
+  // nie pobiera się drugi raz (a kto tu nie dojedzie, nie pobiera go wcale).
+  // Dlatego też nie ma tu atrybutu autoPlay: wymusza on pobranie niezależnie
+  // od preload, więc odtwarzanie startujemy ręcznie po podpięciu źródła.
+  const [shouldLoad, setShouldLoad] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = true;
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            setIsPlaying(true);
-          })
-          .catch(() => {
-            setIsPlaying(false);
-          });
-      }
+    const el = screenRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
     }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldLoad(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!shouldLoad) return;
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch(() => {
+          setIsPlaying(false);
+        });
+    }
+  }, [shouldLoad]);
+
   const handleTogglePlay = () => {
+    setShouldLoad(true);
     if (videoRef.current) {
       if (videoRef.current.paused) {
         videoRef.current.play();
@@ -115,23 +144,25 @@ export default function HowToUse() {
 
                 {/* Ekran telefonu w proporcji 9:16 z wideo */}
                 <div 
+                  ref={screenRef}
                   onClick={handleTogglePlay}
                   className="relative aspect-[9/16] w-full rounded-[28px] sm:rounded-[32px] overflow-hidden bg-granat select-none group cursor-pointer"
                   title="Kliknij, aby zatrzymać lub wznowić wideo"
                 >
                   <video
                     ref={videoRef}
-                    autoPlay
                     muted
                     loop
                     playsInline
-                    preload="auto"
+                    preload="none"
                     poster={SAMPLE_VIDEO_POSTER}
                     onPlay={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
                     className="w-full h-full object-cover"
                   >
-                    <source src={SAMPLE_VIDEO_URL} type="video/mp4" />
+                    {shouldLoad && (
+                      <source src={SAMPLE_VIDEO_URL} type="video/mp4" />
+                    )}
                     Twoja przeglądarka nie obsługuje odtwarzacza wideo.
                   </video>
 
