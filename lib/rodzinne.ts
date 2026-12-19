@@ -8,17 +8,17 @@
  */
 
 /* ------------------------------------------------------------------ */
-/*  Sprzedaż — uzupełnij po potwierdzeniu warunków                     */
+/*  Sprzedaż (zmienne NEXT_PUBLIC_FAMILY_* nadpisują te wartości)      */
 /* ------------------------------------------------------------------ */
 
 /** Adres zamówienia Rodzinnych Stopklatek. Pusty = tryb przed sprzedażą. */
-export const FAMILY_CHECKOUT_URL = process.env.NEXT_PUBLIC_FAMILY_CHECKOUT_URL || "";
+export const FAMILY_CHECKOUT_URL = process.env.NEXT_PUBLIC_FAMILY_CHECKOUT_URL || "https://edu.5kamieni.pl/zamowienie/?add-to-cart=47433&price-id=1";
 
 /** Cena w złotych, np. "49". Pusta = przycisk bez kwoty. */
-export const FAMILY_PRICE = process.env.NEXT_PUBLIC_FAMILY_PRICE || "";
+export const FAMILY_PRICE = process.env.NEXT_PUBLIC_FAMILY_PRICE || "39";
 
 /** Jedno potwierdzone zdanie o warunkach dostępu, wyświetlane pod przyciskiem. */
-export const FAMILY_ACCESS_NOTE = process.env.NEXT_PUBLIC_FAMILY_ACCESS_NOTE || "";
+export const FAMILY_ACCESS_NOTE = process.env.NEXT_PUBLIC_FAMILY_ACCESS_NOTE || "Cena premierowa.";
 
 /** Sprzedaż jest podpięta, gdy znamy adres zamówienia. */
 export const FAMILY_SALES_READY = FAMILY_CHECKOUT_URL.length > 0;
