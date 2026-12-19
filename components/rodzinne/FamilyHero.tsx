@@ -187,10 +187,8 @@ export default function FamilyHero() {
             <div className="mt-1 flex flex-col items-center gap-2.5">
               <DrawButton running={running} reduced={reduced} onToggle={toggle} onNext={next} />
               <p className="max-w-[19rem] text-center text-[14px] font-medium leading-[1.5] text-granat/70">
-                W telefonie jest cała talia „Nasza wioska”, 130 pytań.{" "}
-                {reduced
-                  ? "Przełączajcie pytania przyciskiem. Kto zaczyna?"
-                  : "Dotknijcie ekranu, żeby zatrzymać karty. Kto zaczyna?"}
+                Tutaj masz całą talię „Nasza wioska”.{" "}
+                {reduced ? "Przełączaj pytania przyciskiem." : "Dotknij ekranu, żeby zatrzymać na pytaniu."}
               </p>
             </div>
 
@@ -215,8 +213,7 @@ export default function FamilyHero() {
 
           {/* Instrukcja */}
           <p className="mx-auto max-w-md text-center text-[17px] leading-[1.6] text-granat/85 sm:text-lg lg:col-span-6 lg:col-start-7 lg:row-start-3 lg:mx-0 lg:text-left">
-            Wybierzcie talię, wylosujcie pytanie i odpowiedzcie na nie po kolei. Dziś to dziecko może zapytać
-            pierwsze.
+            Wybierzcie talię, wylosujcie pytanie i odpowiedzcie na nie po kolei.
           </p>
 
           {/* Zakup */}
