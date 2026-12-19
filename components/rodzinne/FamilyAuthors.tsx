@@ -6,35 +6,24 @@ export default function FamilyAuthors() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-10 md:flex-row md:items-start md:gap-14">
           <div className="order-1 flex-1 text-center md:order-2 md:text-left">
-            <span className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-burgund sm:text-sm">
-              Autorzy Rodzinnych Stopklatek
-            </span>
             <h2 className="mb-5 font-heading text-[28px] font-bold leading-tight tracking-tight sm:text-4xl">
-              Skąd pomysł na te pytania?
+              Kto stworzył Rodzinne Stopklatki?
             </h2>
             <div className="space-y-4 text-[18px] leading-[1.6] text-granat/85">
               <p>
-                Tu Ula i Krzysiek Głowaccy. Jesteśmy małżeństwem i rodzicami trójki dzieci. Na co dzień pracujemy
-                z parami.
+                Tu Ula i Krzysiek Głowaccy. Jesteśmy małżeństwem i rodzicami trójki dzieci. Jesteśmy też psychologami
+                i psychoterapeutami. Jakiś czas temu stworzyliśmy Stopklatki – grę dla par, która pomaga w budowaniu
+                dobrej relacji. Gdy zobaczyliśmy, jak działa i pomaga parom, stwierdziliśmy, że ta sama mechanika może
+                się bardzo sprawdzić w kontakcie z dziećmi.
               </p>
               <p>
-                Wiemy, ile można się w domu nagadać o tym, kto kogo odbiera, gdzie jest drugi but i na kiedy trzeba
-                przynieść do szkoły bibułę. Wieczorem czasem orientujemy się, że właściwie nie wiemy, czym dziś żyło
-                nasze dziecko.
-              </p>
-              <p>
-                Kiedy tworzyliśmy Stopklatki dla par, zależało nam na tym, żeby łatwiej było znaleźć chwilę na
-                rozmowę o sobie nawzajem. W rodzinnej wersji chcieliśmy dać taką okazję również dzieciom.
-              </p>
-              <p>
-                Przy układaniu pytań wracaliśmy do jednej myśli.{" "}
+                Wiemy, że w rozmowach z nimi łatwo pozostać na poziomie tego, co się dzieje na zewnątrz – jak było
+                w szkole, co trzeba przynieść następnego dnia do przedszkola.{" "}
                 <strong className="font-bold text-granat">
-                  Dziecko uczy się mówić o sobie między innymi wtedy, kiedy ktoś naprawdę chce usłyszeć, co ma do
-                  powiedzenia.
-                </strong>
-              </p>
-              <p className="font-heading text-[20px] italic leading-snug text-burgund">
-                Także wtedy, kiedy mówi „Tato, jak mi tak kibicujesz, to ja się jeszcze bardziej denerwuję”.
+                  Te najważniejsze rozmowy są jednak pod powierzchnią.
+                </strong>{" "}
+                To one budują relację, marzenia, poczucie sprawczości czy własnej wartości dziecka. Chcieliśmy, by
+                Rodzinne Stopklatki były taką właśnie pomocą.
               </p>
             </div>
             <FamilyBuyCta source="autorzy" mobileOnly className="mt-8" />
