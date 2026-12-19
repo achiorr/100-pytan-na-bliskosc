@@ -60,9 +60,21 @@ export const trackLead = (params?: LeadParams) => {
   }
 };
 
-export const trackCtaClick = (location: string) => {
-  const contentName = "Stopklatki – 7 talii z pytaniami na bliskość";
-  const value = 29;
+export interface CtaProduct {
+  contentName: string;
+  contentId: string;
+  value: number;
+}
+
+const COUPLES_PRODUCT: CtaProduct = {
+  contentName: "Stopklatki – 7 talii z pytaniami na bliskość",
+  contentId: "stopklatki",
+  value: 29,
+};
+
+export const trackCtaClick = (location: string, product: CtaProduct = COUPLES_PRODUCT) => {
+  const contentName = product.contentName;
+  const value = product.value;
   const currency = "PLN";
 
   // 1. Google Analytics 4: cta_click + begin_checkout
@@ -84,7 +96,7 @@ export const trackCtaClick = (location: string) => {
   const addToCartData = {
     content_name: contentName,
     content_type: "product",
-    content_ids: ["stopklatki"],
+    content_ids: [product.contentId],
     value: value,
     currency: currency,
   };
