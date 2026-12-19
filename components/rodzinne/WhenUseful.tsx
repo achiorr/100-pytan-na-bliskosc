@@ -9,7 +9,7 @@ function DeckLink({ deck, children }: { deck: number; children: ReactNode }) {
   const d = familyDecks[deck - 1];
   return (
     <a
-      href="#talie"
+      href="#obszary"
       onClick={(e) => {
         e.preventDefault();
         window.dispatchEvent(new CustomEvent(OPEN_DECK_EVENT, { detail: deck - 1 }));

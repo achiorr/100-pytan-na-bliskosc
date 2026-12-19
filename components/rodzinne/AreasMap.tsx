@@ -96,7 +96,6 @@ export default function AreasMap() {
   // otwierają talię tutaj. Na komputerze obsługuje je karuzela.
   useEffect(() => {
     const onOpen = (e: Event) => {
-      if (window.matchMedia("(min-width: 1024px)").matches) return;
       const i = (e as CustomEvent<number>).detail;
       if (typeof i !== "number") return;
       setActive(`${i + 1}.1`);
@@ -123,11 +122,9 @@ export default function AreasMap() {
             24 obszary, w których dziecko rośnie
           </h2>
           <p className="mt-3 text-[17px] leading-[1.6] text-granat/80 sm:text-lg">
-            Każda talia ma cztery obszary, a każdy obszar to od 30 do 40 pytań.{" "}
-            <span className="hidden sm:inline">
-              Raz zaczynacie od zabawy, raz od wspomnienia, raz od „a co byś zrobił, gdyby…”.{" "}
-            </span>
-            Wybierzcie obszar i zobaczcie, jak brzmi pytanie.
+            Każda talia ma cztery obszary, a każdy obszar to od 30 do 40 pytań. W zależności od tego, czego
+            potrzebuje w rozwoju Twoje dziecko, możesz wybrać talię, która je w tym wesprze. Raz zaczynacie od zabawy,
+            raz od wspomnienia, raz od „a co byś zrobił, gdyby…”. Wybierzcie obszar i zobaczcie, jak brzmi pytanie.
           </p>
         </div>
 
@@ -182,6 +179,9 @@ export default function AreasMap() {
                 </p>
               </div>
             </div>
+            <p className="mb-1.5 px-1 text-[16px] font-semibold leading-snug" style={{ color: deck.ink }}>
+              {deck.about}
+            </p>
             <p className="mb-3.5 px-1 text-[15px] leading-[1.55] text-granat/85">{deck.desc}</p>
             <div className="grid grid-cols-2 gap-2">
               {areaIdsOf(deck).map((id) => (
@@ -193,7 +193,6 @@ export default function AreasMap() {
             </div>
           </div>
         </div>
-        <FamilyBuyCta source="talie" mobileOnly className="mt-8 lg:hidden" />
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Mapa obszarów */}
@@ -213,10 +212,13 @@ export default function AreasMap() {
                       loading="lazy"
                       className="h-9 w-auto shrink-0"
                     />
-                    <h3 className="font-heading text-[18px] font-bold leading-tight" style={{ color: deck.ink }}>
-                      <span className="mr-1.5 font-mono text-[12px] font-semibold opacity-75">{deck.num}</span>
-                      {deck.name}
-                    </h3>
+                    <div>
+                      <h3 className="font-heading text-[18px] font-bold leading-tight" style={{ color: deck.ink }}>
+                        <span className="mr-1.5 font-mono text-[12px] font-semibold opacity-75">{deck.num}</span>
+                        {deck.name}
+                      </h3>
+                      <p className="mt-0.5 text-[14px] leading-snug text-granat/80">{deck.about}</p>
+                    </div>
                     {deck.n === 1 && (
                       <span className="ml-auto shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#8E2E0F]">
                         Gratis
@@ -241,6 +243,7 @@ export default function AreasMap() {
             </div>
           </div>
         </div>
+        <FamilyBuyCta source="talie" className="mt-8 lg:mt-12" />
       </div>
     </section>
   );
