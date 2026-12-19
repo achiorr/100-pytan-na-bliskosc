@@ -58,8 +58,8 @@ const benefits = [
     title: "6 wirtualnych talii",
     body: (
       <p>
-        860 pytań do wspólnej zabawy i rozmów. Możesz zagrać sam na sam z dzieckiem. Możecie też usiąść do gry
-        całą rodziną.
+        Ponad 800 pytań do wspólnej zabawy i rozmów. Możesz zagrać sam na sam z dzieckiem, kiedy czekacie razem na
+        tramwaj albo siedzicie w poczekalni, albo całą rodziną, kiedy jedziecie samochodem.
       </p>
     ),
   },
