@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import FamilyHero from "@/components/rodzinne/FamilyHero";
 import GrowInRelation from "@/components/rodzinne/GrowInRelation";
-import DeckCarousel from "@/components/rodzinne/DeckCarousel";
 import AreasMap from "@/components/rodzinne/AreasMap";
 import HowToPlay from "@/components/rodzinne/HowToPlay";
 import WhenUseful from "@/components/rodzinne/WhenUseful";
@@ -53,8 +52,6 @@ export default function RodzinnePage() {
       <GrowInRelation />
       {/* 03 • 24 obszary */}
       <AreasMap />
-      {/* 03b • Karuzela talii */}
-      <DeckCarousel />
       {/* 04 • Gra w trzech krokach */}
       <HowToPlay />
       {/* 05 • Dla kogo */}

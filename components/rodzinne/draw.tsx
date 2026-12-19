@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import QuestionCard from "@/components/rodzinne/QuestionCard";
 import { deckOf, type Question } from "@/lib/rodzinne";
 
@@ -78,6 +78,18 @@ export function PhoneFrame({
       <div
         onClick={onScreenClick}
         aria-label={screenLabel}
+        {...(onScreenClick && screenLabel
+          ? {
+              role: "button",
+              tabIndex: 0,
+              onKeyDown: (e: KeyboardEvent) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onScreenClick();
+                }
+              },
+            }
+          : {})}
         className={`relative aspect-[9/16] w-full overflow-hidden rounded-[30px] sm:rounded-[34px] bg-krem ${
           onScreenClick ? "cursor-pointer" : ""
         }`}

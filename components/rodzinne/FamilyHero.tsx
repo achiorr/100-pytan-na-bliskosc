@@ -1,20 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import FamilyBuyCta from "@/components/rodzinne/FamilyBuyCta";
-import { DrawButton, PhoneFrame, useInView, useReducedMotion } from "@/components/rodzinne/draw";
+import { DrawButton, PhoneFrame, useReducedMotion } from "@/components/rodzinne/draw";
+import { useVillageVideo } from "@/components/rodzinne/village";
 import { areaOf, familyDecks } from "@/lib/rodzinne";
-import {
-  VILLAGE_FIRST_FRAME,
-  VILLAGE_FPS,
-  VILLAGE_INTRO,
-  VILLAGE_POSTER,
-  VILLAGE_VIDEO,
-  villageDeck,
-} from "@/lib/rodzinne-wioska";
-
-/** Ile czasu karta z restauracją dla smoków stoi nieruchomo, zanim ruszy losowanie. */
-const FIRST_CARD_MS = 2600;
+import { VILLAGE_INTRO, VILLAGE_POSTER, VILLAGE_VIDEO, villageDeck } from "@/lib/rodzinne-wioska";
 
 // Wachlarz okładek za telefonem: trzy po lewej, trzy po prawej.
 const fan = [
@@ -25,82 +15,6 @@ const fan = [
   { deck: 5, cls: "-translate-x-[8%] rotate-[7deg] scale-[0.88] z-[15]" },
   { deck: 6, cls: "translate-x-[18%] rotate-[12deg] scale-[0.82] z-10" },
 ];
-
-const LAST_FRAME = villageDeck.length;
-const timeOf = (frame: number) => (frame + 0.5) / VILLAGE_FPS;
-
-/**
- * Cała talia „Nasza wioska” jako film: 131 klatek, jedna karta na klatkę.
- * Zatrzymanie filmu to wylosowanie pytania. Numer klatki mówi, które pytanie
- * jest na ekranie, więc ogłaszamy je czytnikom i pokazujemy obszar.
- */
-function useVillageVideo(reduced: boolean) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const phoneRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(phoneRef);
-  const [running, setRunning] = useState(false);
-  const [frame, setFrame] = useState(VILLAGE_FIRST_FRAME);
-  const touched = useRef(false);
-
-  // Start od restauracji dla smoków.
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    const seek = () => {
-      if (!touched.current) v.currentTime = timeOf(VILLAGE_FIRST_FRAME);
-    };
-    if (v.readyState >= 1) seek();
-    else v.addEventListener("loadedmetadata", seek, { once: true });
-  }, []);
-
-  // Po chwili losowanie rusza samo (bez tego przy ograniczonym ruchu).
-  useEffect(() => {
-    if (reduced) return;
-    const t = window.setTimeout(() => {
-      if (!touched.current) setRunning(true);
-    }, FIRST_CARD_MS);
-    return () => window.clearTimeout(t);
-  }, [reduced]);
-
-  // Odtwarzanie tylko wtedy, gdy telefon jest na ekranie.
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (running && inView) {
-      v.play().catch(() => setRunning(false));
-    } else if (!v.paused) {
-      v.pause();
-    }
-  }, [running, inView]);
-
-  const stop = useCallback(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.pause();
-    const f = Math.min(LAST_FRAME, Math.max(0, Math.floor(v.currentTime * VILLAGE_FPS)));
-    // Wyrównanie do środka klatki, żeby obraz i ogłoszony tekst na pewno się zgadzały.
-    v.currentTime = timeOf(f);
-    setFrame(f);
-    setRunning(false);
-  }, []);
-
-  const toggle = useCallback(() => {
-    touched.current = true;
-    if (running) stop();
-    else setRunning(true);
-  }, [running, stop]);
-
-  const next = useCallback(() => {
-    touched.current = true;
-    const v = videoRef.current;
-    let f = frame;
-    while (f === frame) f = 1 + Math.floor(Math.random() * LAST_FRAME);
-    if (v) v.currentTime = timeOf(f);
-    setFrame(f);
-  }, [frame]);
-
-  return { videoRef, phoneRef, running, frame, toggle, next };
-}
 
 export default function FamilyHero() {
   const reduced = useReducedMotion();

@@ -86,6 +86,8 @@ export interface FamilyDeck {
   chapter: string;
   illustration: string;
   cover: string;
+  /** Jedno zdanie: o czym jest talia. */
+  about: string;
   desc: string;
 }
 
@@ -102,6 +104,7 @@ export const familyDecks: FamilyDeck[] = [
     chapter: "#F9E4D6",
     illustration: `${G}/01-nasza-wioska-talia.webp`,
     cover: "/rodzinne/okladki/1-nasza-wioska.webp",
+    about: "O rodzinie, bliskości i wspólnej zabawie.",
     desc: "Wymyślicie coś razem, powspominacie rodzinne przygody i sprawdzicie, po czym każde z Was poznaje, że jest dla innych ważne.",
   },
   {
@@ -116,6 +119,7 @@ export const familyDecks: FamilyDeck[] = [
     chapter: "#E3EFD9",
     illustration: `${G}/02-las-odkrywcow-talia.webp`,
     cover: "/rodzinne/okladki/2-las-odkrywcow.webp",
+    about: "O poznawaniu i akceptowaniu siebie.",
     desc: "Co już umiem? Kiedy potrzebuję pomocy? Co w sobie lubię? Dziecko może lepiej poznać siebie, a Wy odkryć, co od jakiegoś czasu robi już po swojemu.",
   },
   {
@@ -130,6 +134,7 @@ export const familyDecks: FamilyDeck[] = [
     chapter: "#D9EFEE",
     illustration: `${G}/03-ocean-emocji-talia.webp`,
     cover: "/rodzinne/okladki/3-ocean-emocji.webp",
+    about: "O rozumieniu i wyrażaniu emocji.",
     desc: "Poszukacie słów na to, co czujecie. Może się okazać, że jedno z Was chce się przytulić, a drugie potrzebuje, żeby przez chwilę nikt o nic nie pytał.",
   },
   {
@@ -144,6 +149,7 @@ export const familyDecks: FamilyDeck[] = [
     chapter: "#FBEBCD",
     illustration: `${G}/04-gory-odwagi-talia.webp`,
     cover: "/rodzinne/okladki/4-gory-odwagi.webp",
+    about: "O wyzwaniach, lęku i radzeniu sobie z porażkami.",
     desc: "Porozmawiacie o pierwszych próbach, tremie i przegranych. Dziecko może Wam podpowiedzieć, kiedy chce usłyszeć „dasz radę”, a kiedy woli, żebyście po prostu byli obok.",
   },
   {
@@ -158,6 +164,7 @@ export const familyDecks: FamilyDeck[] = [
     chapter: "#F7DFE3",
     illustration: `${G}/05-mosty-przyjazni-talia.webp`,
     cover: "/rodzinne/okladki/5-mosty-przyjazni.webp",
+    about: "O przyjaźni, empatii i stawianiu granic.",
     desc: "Spróbujecie spojrzeć na tę samą sytuację oczami dwóch osób. Możecie przećwiczyć, jak dołączyć do zabawy, odmówić koledze albo odezwać się po kłótni.",
   },
   {
@@ -172,6 +179,7 @@ export const familyDecks: FamilyDeck[] = [
     chapter: "#E5E4F6",
     illustration: `${G}/06-latarnia-marzen-talia.webp`,
     cover: "/rodzinne/okladki/6-latarnia-marzen.webp",
+    about: "O marzeniach, wyborach i tym, co ważne.",
     desc: "Będzie o tym, co dla każdego z Was ważne, jak podejmujecie decyzje i o czym marzycie. Są tu też pytania, przy których dorośli sami będą musieli chwilę pomyśleć.",
   },
 ];
@@ -205,16 +213,6 @@ export const carouselQuestions: Question[] = [
   q("4.1.08", "Jak mogę Cię zachęcić do spróbowania czegoś nowego? Kiedy zaczynam już za bardzo namawiać?"),
   q("5.4.13", "Po kłótni oboje chcecie się pogodzić, ale nikt nie wie, jak zacząć. Gdyby to był komiks, co pojawiłoby się w pierwszym dymku?"),
   q("6.4.19", "Obok Ciebie stoi ktoś, kto wygląda dokładnie tak jak Ty. O co mogę Was zapytać, żeby Cię rozpoznać?"),
-];
-
-/** 04 • Drugie losowanie — tu zaczyna ktoś dorosły. */
-export const parentQuestions: Question[] = [
-  q("1.1.01", "Co ostatnio rozśmieszyło Cię do łez?"),
-  q("2.1.07", "O czym możesz opowiadać przez całą drogę do domu?"),
-  q("3.1.03", "Co czujesz tuż przed otwarciem prezentu? A co chwilę później?"),
-  q("4.3.01", "Jaka pomyłka dziś Cię bawi, choć wtedy wcale nie było Ci do śmiechu?"),
-  q("5.3.01", "Pomyśl o kimś, z kim lubisz spędzać czas. Jak się poznaliście?"),
-  q("6.4.38", "Zmieniasz w rowerze po kolei każdą część. W którym momencie to już inny rower? Po czym to poznajesz?"),
 ];
 
 /** 09 • Zakończenie. */
