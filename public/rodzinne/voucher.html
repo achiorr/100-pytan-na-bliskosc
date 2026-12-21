@@ -88,7 +88,7 @@ const T = {
   brandTop: 'Rodzinne', brand: 'Stopklatki',
   eyebrow: 'Voucher podarunkowy',
   title: 'Prezent na *dobre* rozmowy całą rodziną',
-  lead: 'Rodzinne Stopklatki to 6 talii kart z pytaniami, zgadywankami i wspólnymi zabawami. Dziecko wybiera świat, losujecie kartę i rozmawiacie przy kolacji, w aucie albo przed snem.',
+  lead: 'Rodzinne Stopklatki to 6 talii kart z pytaniami, które otwierają dobre rozmowy, zbliżają i rozwijają umiejętności społeczne.\nIdealne na wspólny wieczór, długą podróż samochodem czy po prostu chwilę nudy.',
   bullets: ['6 talii, 600 kart', 'Dla dzieci w wieku 6–12 lat', 'Na telefonie i komputerze', 'Dostęp na zawsze'],
   cardTop: 'Rodzinne Stopklatki', cardNr: '15', deck: 'Nasza wioska',
   cardHint: 'Zatrzymaj w dowolnym momencie i odpowiedzcie sobie wzajemnie na wylosowane pytanie.',
@@ -192,7 +192,7 @@ function middle(ctx, X, y, go) {
   }));
   y += lh * lines.length + 22;
   F(ctx, 500, 18);
-  const ll = wrap(ctx, T.lead, 560);
+  const ll = T.lead.split('\n').flatMap(p => balanced(ctx, p, 560));
   if (go) { ctx.fillStyle = 'rgba(42,49,82,.85)'; ll.forEach((t, i) => put(ctx, t, X, y + 28.8 * i, 28.8)); }
   y += 28.8 * ll.length + 26;
   if (go) T.bullets.forEach((b, i) => {
