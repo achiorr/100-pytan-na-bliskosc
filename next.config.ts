@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: dirname(fileURLToPath(import.meta.url)),
   },
+  // Generatory voucherów to samodzielne strony HTML w /public.
+  // Pod ładnymi adresami serwujemy je przez rewrite.
+  rewrites() {
+    return [
+      { source: "/voucher", destination: "/voucher.html" },
+      { source: "/rodzinne/voucher", destination: "/rodzinne/voucher.html" },
+    ];
+  },
 };
 
 export default nextConfig;
