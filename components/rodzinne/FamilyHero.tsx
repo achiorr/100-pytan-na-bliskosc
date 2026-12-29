@@ -133,6 +133,15 @@ export default function FamilyHero() {
           {/* Zakup */}
           <div id="hero-cta" className="lg:col-span-6 lg:col-start-7 lg:row-start-5 lg:mt-2">
             <FamilyBuyCta source="hero" align="start" />
+            <p className="mt-3 text-balance text-center text-[15px] leading-[1.5] text-granat/85 md:text-left">
+              W zestawie 6 talii i{" "}
+              <a
+                href="#przewodniki"
+                className="font-semibold text-burgund underline decoration-burgund/40 underline-offset-4 transition-colors hover:decoration-burgund"
+              >
+                6 przewodników dla rodziców
+              </a>
+            </p>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import GrowInRelation from "@/components/rodzinne/GrowInRelation";
 import AreasMap from "@/components/rodzinne/AreasMap";
 import HowToPlay from "@/components/rodzinne/HowToPlay";
 import WhenUseful from "@/components/rodzinne/WhenUseful";
+import FamilyGuides from "@/components/rodzinne/FamilyGuides";
 import FamilyAuthors from "@/components/rodzinne/FamilyAuthors";
 import FamilyOffer from "@/components/rodzinne/FamilyOffer";
 import FamilyFAQ from "@/components/rodzinne/FamilyFAQ";
@@ -21,7 +22,7 @@ const cardFont = Nunito({
 
 const title = "Rodzinne Stopklatki | Gra dla rodzin z dziećmi 6–12 lat";
 const description =
-  "860 pytań, 6 talii i przewodnik dla rodziców. Poznajcie się lepiej i ćwiczcie z dziećmi mówienie o emocjach, stawianie granic i budowanie przyjaźni.";
+  "860 pytań, 6 talii i 6 przewodników dla rodziców. Poznajcie się lepiej i ćwiczcie z dziećmi mówienie o emocjach, stawianie granic i budowanie przyjaźni.";
 
 export const metadata: Metadata = {
   title,
@@ -56,13 +57,15 @@ export default function RodzinnePage() {
       <HowToPlay />
       {/* 05 • Dla kogo */}
       <WhenUseful />
-      {/* 06 • Autorzy */}
+      {/* 06 • Przewodniki dla rodziców */}
+      <FamilyGuides />
+      {/* 07 • Autorzy */}
       <FamilyAuthors />
-      {/* 07 • Oferta i przewodnik */}
+      {/* 08 • Oferta */}
       <FamilyOffer />
-      {/* 08 • FAQ */}
+      {/* 09 • FAQ */}
       <FamilyFAQ />
-      {/* 09 • Zakończenie i stopka */}
+      {/* 10 • Zakończenie i stopka */}
       <FamilyClosing />
       <FamilyStickyBar />
     </main>

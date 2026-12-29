@@ -67,7 +67,7 @@ export default async function Image() {
             Małe rozmowy, wielkie rzeczy.
           </div>
           <div style={{ fontSize: 23, marginTop: 34, color: "rgba(42,49,82,0.8)" }}>
-            6 talii · 860 pytań · przewodnik dla rodziców
+            6 talii · 860 pytań · 6 przewodników dla rodziców
           </div>
           <div style={{ fontSize: 23, marginTop: 8, color: "rgba(42,49,82,0.8)" }}>
             Dla rodzin z dziećmi w wieku 6–12 lat

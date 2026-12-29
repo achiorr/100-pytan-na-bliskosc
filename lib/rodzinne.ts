@@ -18,7 +18,7 @@ export const FAMILY_CHECKOUT_URL = process.env.NEXT_PUBLIC_FAMILY_CHECKOUT_URL |
 export const FAMILY_PRICE = process.env.NEXT_PUBLIC_FAMILY_PRICE || "39";
 
 /** Jedno potwierdzone zdanie o warunkach dostępu, wyświetlane pod przyciskiem. */
-export const FAMILY_ACCESS_NOTE = process.env.NEXT_PUBLIC_FAMILY_ACCESS_NOTE || "Cena premierowa.";
+export const FAMILY_ACCESS_NOTE = process.env.NEXT_PUBLIC_FAMILY_ACCESS_NOTE || "Cena premierowa. Płacicie raz i macie bezterminowy dostęp.";
 
 /** Sprzedaż jest podpięta, gdy znamy adres zamówienia. */
 export const FAMILY_SALES_READY = FAMILY_CHECKOUT_URL.length > 0;
@@ -219,15 +219,109 @@ export const carouselQuestions: Question[] = [
 export const closingQuestion = heroQuestions[1];
 
 /* ------------------------------------------------------------------ */
-/*  Przewodnik — podgląd stron                                         */
+/*  Przewodniki dla rodziców — po jednym do każdej talii               */
 /* ------------------------------------------------------------------ */
 
-/**
- * Strony nowej wersji PDF do podglądu („Zajrzyjcie do przewodnika”).
- * Pliki: public/rodzinne/przewodnik/strona-XX.webp. Dopóki lista jest pusta,
- * przycisk podglądu się nie wyświetla.
- */
-export const guidePages: { src: string; alt: string; width: number; height: number }[] = [];
+/** Twarda spacja po jednoliterowych słowach, żeby nie zostawały na końcu wiersza. */
+export const nbsp = (t: string) => t.replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g, "$1$2\u00a0");
+
+export interface GuidePage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface FamilyGuide {
+  /** Numer talii, do której należy przewodnik. */
+  deck: number;
+  /** Tytuł z okładki PDF. */
+  title: string;
+  /** Mała okładka do kart i wizualizacji zestawu. */
+  cover: string;
+  /** Konkretne sytuacje z przewodnika, zapisane jako dalszy ciąg „Dowiecie się między innymi:”. */
+  inside: string[];
+  /** Strony do podglądu: okładka, spis treści i jeden rozdział. */
+  pages: GuidePage[];
+}
+
+const P = "/rodzinne/przewodniki";
+
+/** Podgląd: pliki -okladka, -spis i -rozdzial wyrenderowane z gotowych PDF-ów. */
+const guidePages = (slug: string, deckName: string, chapter: string): GuidePage[] => [
+  { src: `${P}/${slug}-okladka.webp`, alt: `Okładka przewodnika do talii ${deckName}`, width: 840, height: 1656 },
+  { src: `${P}/${slug}-spis.webp`, alt: `Spis treści przewodnika do talii ${deckName}`, width: 840, height: 1656 },
+  { src: `${P}/${slug}-rozdzial.webp`, alt: `Rozdział ${chapter}`, width: 840, height: 1656 },
+];
+
+export const guides: FamilyGuide[] = [
+  {
+    deck: 1,
+    title: "Po czym dziecko poznaje, że ma w rodzinie swoje miejsce?",
+    cover: `${P}/1-nasza-wioska-okladka-mala.webp`,
+    inside: [
+      "co możecie odpowiedzieć, kiedy dziecko mówi, że bardziej kochacie jego brata albo siostrę",
+      "jak pokazać dziecku po kłótni, że nadal ma u Was swoje miejsce",
+      "jak zapraszać do wspólnego czasu jedenastolatka, który woli zostać w swoim pokoju",
+    ],
+    pages: guidePages("1-nasza-wioska", "Nasza wioska", "„Mamo, patrz!”"),
+  },
+  {
+    deck: 2,
+    title: "Jak pomóc dziecku poznać siebie i polubić to, kim jest?",
+    cover: `${P}/2-las-odkrywcow-okladka-mala.webp`,
+    inside: [
+      "co możecie powiedzieć, kiedy dziecko porównuje się z innymi",
+      "jakie potrzeby mogą się kryć za pytaniem „Kupisz mi telefon?”",
+      "dlaczego po przesadnej pochwale dziecko, które w siebie wątpi, może unikać trudniejszych zadań",
+    ],
+    pages: guidePages("2-las-odkrywcow", "Las odkrywców", "„Kupisz mi telefon?”"),
+  },
+  {
+    deck: 3,
+    title: "Jak pomóc dziecku radzić sobie z emocjami?",
+    cover: `${P}/3-ocean-emocji-okladka-mala.webp`,
+    inside: [
+      "jak zrozumieć złość dziecka i jednocześnie zatrzymać bicie",
+      "jak pomóc dziecku przed występem, zanim emocje się rozkręcą",
+      "jak wrócić do rozmowy, kiedy sami na dziecko nakrzyczycie",
+    ],
+    pages: guidePages("3-ocean-emocji", "Ocean emocji", "„Jak zrozumieć złość i jednocześnie zatrzymać bicie?”"),
+  },
+  {
+    deck: 4,
+    title: "Jak pomóc dziecku mierzyć się z trudnościami?",
+    cover: `${P}/4-gory-odwagi-okladka-mala.webp`,
+    inside: [
+      "co może się kryć za słowami „Nie chcę tam iść”",
+      "jak razem wybrać pierwszy krok, kiedy dziecko się boi",
+      "co możecie zrobić, kiedy po sprawdzianie słyszycie „Jestem do niczego”",
+    ],
+    pages: guidePages("4-gory-odwagi", "Góry odwagi", "„Nie chcę tam iść”"),
+  },
+  {
+    deck: 5,
+    title: "Jak pomóc dziecku zaprzyjaźnić się z innymi i zadbać o siebie?",
+    cover: `${P}/5-mosty-przyjazni-okladka-mala.webp`,
+    inside: [
+      "jak pomóc dziecku dołączyć do zabawy, która już trwa",
+      "jak dziecko może odmówić koleżance, choć boi się, że ona się obrazi",
+      "co możecie zrobić od razu, kiedy ktoś krzywdzi je w szkole albo w sieci",
+    ],
+    pages: guidePages("5-mosty-przyjazni", "Mosty przyjaźni", "„Jak jej odmówię, to się obrazi”"),
+  },
+  {
+    deck: 6,
+    title: "Jak pomóc dziecku odkryć, na czym mu zależy?",
+    cover: `${P}/6-latarnia-marzen-okladka-mala.webp`,
+    inside: [
+      "jak pomóc dziecku, które długo nie może się zdecydować",
+      "jaki plan mu się przyda, kiedy ma mnóstwo pomysłów i trudno mu zacząć",
+      "co możecie odpowiedzieć, kiedy po raz kolejny pyta „dlaczego?”",
+    ],
+    pages: guidePages("6-latarnia-marzen", "Latarnia marzeń", "„Ile razy dziecko może zapytać »dlaczego«?”"),
+  },
+];
 
 /** Zdarzenie otwierające wskazaną talię w karuzeli (z sekcji „Dla kogo”). */
 export const OPEN_DECK_EVENT = "rodzinne:open-deck";
