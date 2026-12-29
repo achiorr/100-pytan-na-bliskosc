@@ -7,7 +7,7 @@ import FamilyBuyCta from "@/components/rodzinne/FamilyBuyCta";
 
 /*
  * Po potwierdzeniu warunków sprzedaży dopisz tu odpowiedzi na:
- * „Jak otrzymam dostęp?”, „Na jakich urządzeniach zagramy?” i „Czy płacę tylko raz?”.
+ * „Jak otrzymam dostęp?” i „Na jakich urządzeniach zagramy?”.
  * Do tego momentu tych wpisów nie publikujemy.
  */
 const faqs = [
@@ -33,11 +33,19 @@ const faqs = [
   },
   {
     q: "Czy mogę wybrać pytanie o konkretną trudność?",
-    a: "W aplikacji wybieracie talię i losujecie pytanie. Jeśli zależy Wam na konkretnym temacie, otwórzcie mapę sytuacji w przewodniku. Wybierzcie opis, który pasuje do Waszego dnia. Na stronie z przykładem znajdziecie od razu pytanie do przeczytania.",
+    a: "W aplikacji wybieracie talię i losujecie pytanie. Jeśli zależy Wam na konkretnym temacie, otwórzcie przewodnik do tej talii. Na początku podpowiadamy, na którą stronę zajrzeć, na przykład kiedy dziecko w złości uderza albo boi się odmówić koleżance.",
   },
   {
     q: "Czy dostanę pudełko z kartami?",
-    a: "Rodzinne Stopklatki są grą cyfrową. Karty otwieracie w aplikacji, a przewodnik otrzymujecie w formacie PDF.",
+    a: "Rodzinne Stopklatki są grą cyfrową. Karty otwieracie w aplikacji. Jest w niej też Panel Rodzica, a w nim sześć przewodników w formacie PDF.",
+  },
+  {
+    q: "Czy musimy przeczytać przewodniki, zanim zagramy?",
+    a: "Możecie zagrać od razu. Do przewodnika zajrzyjcie, kiedy będziecie chcieli lepiej zrozumieć to, co dziecko powiedziało, albo kiedy w domu zrobi się trudniej. Jeden przeczytacie w kilkanaście minut.",
+  },
+  {
+    q: "Czy płacę tylko raz?",
+    a: "Tak. Płacicie raz, bez abonamentu, a dostęp do talii i przewodników macie bezterminowo.",
   },
 ];
 

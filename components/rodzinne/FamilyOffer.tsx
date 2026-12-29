@@ -1,49 +1,38 @@
 import { BookOpen, Layers, MessageCircleHeart, Sparkles } from "lucide-react";
 import FamilyBuyCta from "@/components/rodzinne/FamilyBuyCta";
-import GuidePreview from "@/components/rodzinne/GuidePreview";
 import QuestionCard from "@/components/rodzinne/QuestionCard";
 import { PhoneFrame } from "@/components/rodzinne/draw";
-import { carouselQuestions, familyDecks, guidePages } from "@/lib/rodzinne";
+import { carouselQuestions, familyDecks, guides } from "@/lib/rodzinne";
 
-/** Telefon z kartą i przewodnik PDF obok — bez sugerowania pudełka z kartami. */
+/** Telefon z kartą i okładki przewodników obok — bez sugerowania pudełka z kartami. */
 function SetVisual() {
-  const cover = guidePages[0];
+  // Od tylnej do przedniej okładki.
+  const fan = [
+    { guide: guides[3], cls: "left-[66%] top-[42%] rotate-[13deg]" },
+    { guide: guides[4], cls: "left-[53%] top-[47%] rotate-[7deg]" },
+    { guide: guides[2], cls: "left-[39%] top-1/2 rotate-[1deg]" },
+  ];
   return (
-    <div className="relative mx-auto flex h-[330px] w-full max-w-[400px] items-center justify-center sm:h-[380px]" aria-hidden="true">
-      {/* Przewodnik PDF */}
-      <div className="absolute left-[44%] top-1/2 w-[180px] -translate-y-1/2 rotate-[5deg] sm:w-[220px]">
-        {cover ? (
-          <img
-            src={cover.src}
-            alt=""
-            width={cover.width}
-            height={cover.height}
-            className="block h-auto w-full rounded-md shadow-xl ring-1 ring-granat/10"
-          />
-        ) : (
-          <div className="aspect-[210/297] w-full rounded-md bg-krem p-5 shadow-xl ring-1 ring-granat/10">
-            <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-burgund">Przewodnik dla rodziców</p>
-            <p className="mt-3 font-heading text-[22px] font-bold leading-[1.05] text-granat">Rodzinne Stopklatki</p>
-            <p className="mt-1.5 font-heading text-[12px] italic text-burgund">Małe rozmowy, wielkie rzeczy.</p>
-            <div className="mt-5 grid grid-cols-3 gap-1.5">
-              {familyDecks.map((d) => (
-                <span
-                  key={d.num}
-                  className="flex aspect-square items-center justify-center rounded-full"
-                  style={{ background: d.chapter }}
-                >
-                  <img src={d.illustration} alt="" className="h-auto w-[72%]" loading="lazy" />
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-        <span className="absolute -bottom-3 right-3 rounded-full bg-burgund px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-krem shadow-md">
-          PDF · 44 strony
-        </span>
-      </div>
+    <div
+      className="relative mx-auto flex h-[330px] w-full max-w-[400px] items-center justify-center sm:h-[380px]"
+      aria-hidden="true"
+    >
+      {fan.map(({ guide, cls }) => (
+        <img
+          key={guide.deck}
+          src={guide.cover}
+          alt=""
+          width={360}
+          height={710}
+          loading="lazy"
+          className={`absolute h-auto w-[116px] -translate-y-1/2 rounded-lg shadow-xl ring-1 ring-granat/10 sm:w-[140px] ${cls}`}
+        />
+      ))}
+      <span className="absolute bottom-1 right-2 z-20 rounded-full bg-burgund px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-krem shadow-md sm:right-4">
+        6 przewodników PDF
+      </span>
       {/* Telefon z kartą */}
-      <div className="absolute left-[2%] top-[55%] w-[150px] -translate-y-1/2 -rotate-[4deg] sm:w-[180px]">
+      <div className="absolute left-[2%] top-[55%] z-10 w-[150px] -translate-y-1/2 -rotate-[4deg] sm:w-[180px]">
         <PhoneFrame>
           <QuestionCard question={carouselQuestions[2]} hidden />
         </PhoneFrame>
@@ -69,23 +58,26 @@ const benefits = [
     body: (
       <p>
         W każdej talii przeplatają się cztery tematy. Mała ilustracja na karcie podpowiada, czego dotyczy pytanie.
-        W przewodniku znajdziecie tę samą ikonę i opis tego, co możecie przy okazji ćwiczyć.
+        W przewodniku do talii znajdziecie tę samą ikonę i opis tego, co możecie przy okazji ćwiczyć.
       </p>
     ),
   },
   {
     icon: BookOpen,
-    title: "Przewodnik dla rodziców",
+    title: "6 przewodników dla rodziców",
     body: (
       <>
-        <p className="font-semibold text-granat">A co, jeśli dziecko odpowie „nie wiem”?</p>
         <p>
-          Albo powie coś, co trudno Wam usłyszeć? W 44-stronicowym przewodniku pokazujemy, jak może potoczyć się
-          rozmowa i kiedy warto odłożyć karty.
+          Do każdej talii dostajecie przewodnik PDF. Pokazujemy w nim, co możecie powiedzieć i zrobić, kiedy dziecko
+          się złości, boi się spróbować, porównuje się z innymi albo pokłóci się z przyjacielem.
         </p>
         <p>
-          W środku znajdziecie klikalną mapę 24 rodzinnych sytuacji, przykładowe rozmowy i pytania, które warto
-          czasem zadać samemu sobie.
+          <a
+            href="#przewodniki"
+            className="font-semibold text-burgund underline decoration-burgund/40 underline-offset-4 transition-colors hover:decoration-burgund"
+          >
+            Zobaczcie, co w nich jest
+          </a>
         </p>
       </>
     ),
@@ -136,9 +128,6 @@ export default function FamilyOffer() {
 
             <div className="mt-10">
               <SetVisual />
-              <div className="mt-6 flex justify-center">
-                <GuidePreview />
-              </div>
             </div>
           </div>
 
@@ -168,13 +157,13 @@ export default function FamilyOffer() {
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-burgund/10 text-burgund">
                       <BookOpen className="h-4 w-4" />
                     </span>
-                    <span className="font-semibold">Przewodnik dla rodziców</span>
+                    <span className="font-semibold">6 przewodników dla rodziców</span>
                   </span>
-                  <span className="whitespace-nowrap text-granat/70">44 strony PDF</span>
+                  <span className="whitespace-nowrap text-granat/70">PDF</span>
                 </li>
               </ul>
               <p className="mt-5 rounded-2xl bg-kremDim px-4 py-3 text-center text-[16px] font-bold text-granat">
-                Razem 860 kart i przewodnik dla rodziców.
+                Razem 860 kart i 6 przewodników dla rodziców.
               </p>
               <FamilyBuyCta source="zestaw" hideUntilReady className="mt-6" />
             </div>

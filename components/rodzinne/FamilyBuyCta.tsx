@@ -57,7 +57,7 @@ export default function FamilyBuyCta({
     );
   }
 
-  const label = FAMILY_PRICE ? `Kupuję Rodzinne Stopklatki za ${FAMILY_PRICE} zł` : "Kupuję Rodzinne Stopklatki";
+  const label = FAMILY_PRICE ? `Kupuję Rodzinne Stopklatki za ${FAMILY_PRICE}\u00a0zł` : "Kupuję Rodzinne Stopklatki";
 
   return (
     <div className={`${visibility} flex-col ${justify} text-center ${className}`}>
@@ -79,7 +79,7 @@ export default function FamilyBuyCta({
         </a>
       </div>
       {FAMILY_ACCESS_NOTE && (
-        <p className={`mt-2 text-[13px] font-medium ${dark ? "text-krem/75" : "text-granat/70"}`}>
+        <p className={`mt-2 text-balance text-[13px] font-medium ${dark ? "text-krem/75" : "text-granat/70"}`}>
           {FAMILY_ACCESS_NOTE}
         </p>
       )}
