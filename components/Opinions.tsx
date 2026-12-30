@@ -69,7 +69,7 @@ export default function Opinions() {
 
         {/* Informacja o pochodzeniu opinii (wymóg wobec stron, które pokazują opinie) */}
         <p className="mt-8 text-center text-[14px] sm:text-[13px] leading-[1.6] text-krem/70 max-w-2xl mx-auto">
-          To wybrane fragmenty komentarzy, maili i wiadomości, które od was dostaliśmy. Nie sprawdzaliśmy, czy ich autorzy kupili Stopklatki.
+          To wybrane fragmenty komentarzy, maili i wiadomości, które od was dostaliśmy.
         </p>
 
       </div>
