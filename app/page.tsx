@@ -7,6 +7,7 @@ import WhatInside from "@/components/WhatInside";
 import HowToUse from "@/components/HowToUse";
 import ForWhom from "@/components/ForWhom";
 import AboutAuthors from "@/components/AboutAuthors";
+import Opinions from "@/components/Opinions";
 import OfferSection from "@/components/OfferSection";
 import FAQ from "@/components/FAQ";
 import FinalCta from "@/components/FinalCta";
@@ -41,16 +42,19 @@ export default function Home() {
       {/* 7. Kto przygotował te pytania / Autorzy (krem) */}
       <AboutAuthors />
 
-      {/* 8. Pełen zestaw i cennik (jasny róż) */}
+      {/* 8. Opinie (granat) */}
+      <Opinions />
+
+      {/* 9. Pełen zestaw i cennik (jasny róż) */}
       <OfferSection />
 
-      {/* 9. Najczęstsze pytania (krem) */}
+      {/* 10. Najczęstsze pytania (krem) */}
       <FAQ />
 
-      {/* 10. Końcowe wezwanie do zakupu (granat) */}
+      {/* 11. Końcowe wezwanie do zakupu (granat) */}
       <FinalCta />
 
-      {/* 11. Stopka */}
+      {/* 12. Stopka */}
       <Footer />
     </main>
   );
