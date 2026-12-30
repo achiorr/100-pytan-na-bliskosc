@@ -11,6 +11,7 @@ import {
 } from "@/lib/constants";
 import { trackDemoPause, trackCtaClick } from "@/lib/pixel";
 import BuyButton from "@/components/BuyButton";
+import { heroOpinion } from "@/lib/opinie";
 
 export default function NewsletterHero() {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -272,8 +273,20 @@ export default function NewsletterHero() {
           </div>
 
           {/* 3. Główne CTA z ceną premierową (Mobile: pozycja 3 zaraz pod wideo; Desktop: prawa strona, wiersz 2) */}
-          <div id="hero-cta" className="w-full sm:w-auto flex flex-col items-center text-center lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-2">
-            <BuyButton source="hero" mobileOnly={false} variant="light" />
+          <div className="w-full sm:w-auto flex flex-col items-center text-center lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-2">
+            <div id="hero-cta" className="w-full sm:w-auto">
+              <BuyButton source="hero" mobileOnly={false} variant="light" />
+            </div>
+
+            {/* Krótka opinia pod przyciskiem */}
+            <figure className="mt-6 max-w-xs sm:max-w-sm">
+              <blockquote className="font-heading italic text-[18px] sm:text-xl leading-snug text-granat text-balance">
+                „{heroOpinion.text}”
+              </blockquote>
+              <figcaption className="mt-1.5 text-[14px] sm:text-[13px] text-granat/70">
+                <strong className="text-granat">{heroOpinion.author}</strong>, {heroOpinion.source}
+              </figcaption>
+            </figure>
           </div>
 
         </div>
